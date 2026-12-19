@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Noche: press photos</title>
+<meta name="description" content="Press photos">
+<meta property="og:title" content="Noche: press photos">
+<meta property="og:description" content="Press photos">
+<meta property="og:url" content="https://www.nochebynoche.com/">
+<meta property="og:image" content="https://www.nochebynoche.com/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="epk-page epk-photos-page">
+<main class="epk-ph">
+  <header class="epk-top"><span>Noche</span><a href="../">Press kit</a></header>
+  <h1>Photos</h1>
+  <figure><img src="../seats.jpg" alt="Noche seated among red cinema seats" loading="lazy"><a href="../seats.jpg" download>Download</a></figure>
+  <figure><img src="../booth.png" alt="Photo booth frames of Noche in a graffiti corridor" loading="lazy"><a href="../booth.png" download>Download</a></figure>
+  <figure><img src="../phone.jpg" alt="Noche in sunglasses holding a vintage phone inside a metal tunnel" loading="lazy"><a href="../phone.jpg" download>Download</a></figure>
+  <figure><img src="../rock.jpg" alt="Noche in sunglasses and a tie, throwing rock signs inside a metal tunnel" loading="lazy"><a href="../rock.jpg" download>Download</a></figure>
+  <footer class="foot">© 2026 Noche · <a href="../../privacy.html">Privacy</a> · <button type="button" id="cookies-again">Cookie settings</button></footer>
+</main>
+<div id="consent" class="consent" hidden>
+  <p>This page uses cookies from ad platforms to measure and show you ads about Noche's music. Accept them?</p>
+  <div><button type="button" id="accept">Accept</button><button type="button" id="decline">Decline</button></div>
+</div>
+<script>
+(function(){
+  var KEY='noche-consent';
+  function load(){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',"808692930622289");fbq('track','PageView');
+  }
+  function choice(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  var box=document.getElementById('consent');
+  if(choice()==='yes')load();else if(choice()!=='no')box.hidden=false;
+  document.getElementById('accept').onclick=function(){set('yes');box.hidden=true;load()};
+  document.getElementById('decline').onclick=function(){set('no');box.hidden=true};
+  document.getElementById('cookies-again').onclick=function(){box.hidden=false};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||choice()!=='yes')return;
+    if(a.dataset.lead){window.fbq&&fbq('track','Lead');window.ttq&&ttq.track('Subscribe');window.rdt&&rdt('track','SignUp');window.snaptr&&snaptr('track','SIGN_UP')}
+    else if(a.dataset.label){window.fbq&&fbq('trackCustom','OutboundClick',{to:a.dataset.label});window.ttq&&ttq.track('ClickButton',{content_name:a.dataset.label})}});
+})();
+</script>
+</body>
+</html>
